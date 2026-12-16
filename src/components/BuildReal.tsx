@@ -1,0 +1,55 @@
+import { ArrowRight, Check, Download, Printer, Rocket, ShieldAlert, Target, Wrench } from "lucide-react";
+import { Button, Eyebrow, Reveal, Tag } from "./UI";
+import { features } from "../data";
+import type { ModuleId } from "../types";
+
+const buildOrder = [
+  { rank: "01", feature: "Total Recall Memory Palace", score: "9.4", effort: "3–5 weeks", why: "The compounding substrate. Decisions, customer language, and project context make every later system smarter.", v1: "Local Markdown/SQLite vault, semantic search, decision entries, source citations, and three import connectors.", test: "Can a founder retrieve why a decision was made in under 20 seconds, with the original evidence attached?" },
+  { rank: "02", feature: "Co-founder with teeth", score: "9.1", effort: "2–4 weeks", why: "The clearest differentiated wedge: not another cheerful chatbot, but a structured priority and dissent ritual.", v1: "Weekly review, project metrics, configurable candor, counterargument templates, and a seven-day decision lock.", test: "Does it cause founders to kill or narrow at least one low-value task every week?" },
+  { rank: "03", feature: "Graveyard Necromancer", score: "8.7", effort: "2–3 weeks", why: "Emotionally memorable, demo-friendly, and genuinely useful to the target audience’s enormous archive of abandoned work.", v1: "Git repo/Markdown import, postmortem schema, trend watchlists, match explanations, and scoped resurrection tests.", test: "Do users revive a project—or consciously gain closure—within 30 days of archiving it?" },
+  { rank: "04", feature: "Weak-Signal Weather", score: "8.3", effort: "4–6 weeks", why: "A repeatable reason to return and the perfect trigger for graveyard matching. Sources are the product, not a footnote.", v1: "Permitted RSS/API ingestion, complaint clustering, vocabulary deltas, watchlists, and links to every source.", test: "Does each weekly digest produce one verified customer conversation rather than more passive reading?" },
+  { rank: "05", feature: "Focus Bunker", score: "7.9", effort: "3–7 days", why: "Small, finishable, and directly connected to the core promise: protect the solo founder’s only scarce resource.", v1: "Single-intention timer, interruption capture, optional site blocking, and a weekly attention review.", test: "Do users complete more of their chosen next move—not merely accumulate timer minutes?" },
+];
+
+export default function BuildReal({ navigate, notify }: { navigate: (id: ModuleId) => void; notify: (s: string) => void }) {
+  const exportMemo = () => {
+    const text = `# MONOLITH / ONE — What to Build for Real\n\n## The wedge\nThe anti-forgetting and priority system for solo founders: capture every decision, retrieve the evidence, challenge the next move, and preserve abandoned research.\n\n## Ranked build order\n${buildOrder.map((b) => `### ${b.rank}. ${b.feature} — ${b.score}/10\nEffort: ${b.effort}\nWhy: ${b.why}\nV1: ${b.v1}\nValidation: ${b.test}\n`).join("\n")}\n## 90-day sequence\nDays 1–30: Memory Palace + decision journal.\nDays 31–60: Co-founder dissent ritual + Focus Bunker.\nDays 61–90: Graveyard imports + source-linked signal digest.\n\n## Do not build yet\nDream decoding, future-self consciousness, demand control, weather-controlled revenue, or autonomous legal personhood. They are mythology, not milestones.\n\n## Product principle\nAutomate remembering, searching, and preparing evidence. Keep prioritization, customer truth, and irreversible actions human.`;
+    const url = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+    const a = document.createElement("a"); a.href = url; a.download = "monolith-one-real-build-memo.md"; a.click(); URL.revokeObjectURL(url);
+    notify("Real-build memo exported as a one-page Markdown plan.");
+  };
+
+  return (
+    <section id="build-real" className="relative bg-[#eff1e8] px-5 py-24 text-[#11130f] sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-[1500px]">
+        <Reveal className="flex flex-col justify-between gap-6 border-b border-black/15 pb-10 lg:flex-row lg:items-end">
+          <div><div className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-black/45"><Target size={13} /> Phase 04 / Return to this universe</div><h2 className="max-w-4xl text-[clamp(2.8rem,6.2vw,6.5rem)] font-medium leading-[.88] tracking-[-0.07em]">Build the memory.<br /><span className="text-black/35">Then the teeth.</span></h2></div>
+          <div className="no-print flex shrink-0 flex-wrap gap-2"><Button variant="outline" onClick={() => window.print()} className="border-black/20 text-black/60 hover:border-black/50 hover:text-black"><Printer size={13} /> Print one-pager</Button><Button onClick={exportMemo} className="bg-[#11130f] text-[#eff1e8] hover:bg-black"><Download size={13} /> Export memo</Button></div>
+        </Reveal>
+
+        <Reveal className="grid gap-8 border-b border-black/15 py-10 lg:grid-cols-[1fr_1fr_1fr]">
+          <div className="lg:col-span-2"><div className="font-mono text-[9px] uppercase tracking-[0.16em] text-black/40">The one-sentence company</div><p className="mt-4 max-w-4xl text-2xl font-medium leading-tight tracking-[-0.04em] sm:text-3xl">The anti-forgetting and priority system for solo founders: <span className="bg-[#d9ff63] px-1">capture every decision, retrieve the evidence, challenge the next move,</span> and preserve abandoned research.</p></div>
+          <div className="rounded-2xl border border-black/15 p-5"><div className="font-mono text-[9px] uppercase tracking-[0.14em] text-black/40">The non-obvious insight</div><p className="mt-3 text-sm leading-relaxed text-black/65">Do not sell a synthetic team first. Sell relief from context loss and priority thrash. Trustworthy memory earns the right to automate labor later.</p></div>
+        </Reveal>
+
+        <div className="py-10">
+          <Reveal className="mb-6 flex items-end justify-between"><div><div className="font-mono text-[9px] uppercase tracking-[0.16em] text-black/40">Ranked opportunities / 🟢 buildable now</div><h3 className="mt-2 text-2xl font-medium tracking-[-0.04em]">The real build order</h3></div><span className="hidden font-mono text-[8px] uppercase tracking-[0.1em] text-black/35 sm:block">Value scores are editorial judgments, not market data</span></Reveal>
+          <div className="space-y-3">
+            {buildOrder.map((item, i) => <Reveal key={item.rank} delay={i * .04}><article className="group grid gap-5 rounded-2xl border border-black/15 p-5 transition hover:border-black/35 sm:p-6 lg:grid-cols-[55px_1fr_140px]">
+              <div><div className="font-mono text-xs text-black/35">{item.rank}</div><div className="mt-3 font-mono text-2xl tracking-[-0.06em]">{item.score}</div><div className="font-mono text-[7px] uppercase tracking-[0.1em] text-black/35">Value / 10</div></div>
+              <div><h4 className="text-xl font-medium tracking-[-0.035em]">{item.feature}</h4><p className="mt-2 text-sm leading-relaxed text-black/55">{item.why}</p><div className="mt-4 grid gap-4 md:grid-cols-2"><div><div className="flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-black/40"><Wrench size={11} /> Honest v1</div><p className="mt-2 text-xs leading-relaxed text-black/60">{item.v1}</p></div><div><div className="flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.12em] text-black/40"><Check size={11} /> Validation test</div><p className="mt-2 text-xs leading-relaxed text-black/60">{item.test}</p></div></div></div>
+              <div className="flex flex-row items-start justify-between gap-3 lg:flex-col"><span className="w-fit rounded-full bg-[#dce8ba] px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-black/60">🟢 {item.effort}</span><button onClick={() => { const feature = features.find((f) => f.name === item.feature); if (feature) { navigate(feature.module); document.getElementById("console")?.scrollIntoView({ behavior: "smooth" }); } }} className="no-print flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.1em] text-black/40 hover:text-black">Prototype <ArrowRight size={11} /></button></div>
+            </article></Reveal>)}
+          </div>
+        </div>
+
+        <Reveal className="grid overflow-hidden rounded-3xl bg-[#11130f] text-[#eff1e8] lg:grid-cols-[1.15fr_.85fr]">
+          <div className="p-6 sm:p-8 lg:p-10"><Eyebrow>The first 90 days</Eyebrow><h3 className="mt-4 text-3xl font-medium tracking-[-0.05em]">One wedge. Three releases.</h3><div className="mt-8 space-y-6">{[{ days: "DAYS 01—30", title: "Remember", text: "Ship the local vault, decision schema, source-linked search, and imports. Observe ten founders retrieving actual decisions." }, { days: "DAYS 31—60", title: "Disagree + protect", text: "Add the weekly co-founder review and Focus Bunker. Measure tasks killed and next moves completed." }, { days: "DAYS 61—90", title: "Resurrect", text: "Import graveyards, add permitted signal sources, and deliver one explained resurrection match per week." }].map((step, i) => <div key={step.days} className="grid gap-3 border-b border-white/10 pb-5 last:border-0 sm:grid-cols-[100px_1fr]"><div className="font-mono text-[8px] leading-relaxed tracking-[0.12em] text-acid/65">{step.days}</div><div><h4 className="text-lg font-medium">{step.title}<span className="ml-2 font-mono text-[9px] text-white/25">0{i + 1}</span></h4><p className="mt-1 text-xs leading-relaxed text-white/45">{step.text}</p></div></div>)}</div></div>
+          <div className="border-t border-white/10 bg-white/[0.025] p-6 sm:p-8 lg:border-l lg:border-t-0 lg:p-10"><div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-coral"><ShieldAlert size={13} /> Do not build yet</div><div className="mt-6 space-y-4">{features.filter((f) => f.tag.startsWith("🔴")).map((f) => <div key={f.id} className="border-b border-white/[0.08] pb-3 last:border-0"><div className="text-xs text-white/65">{f.name}</div><p className="mt-1 text-[10px] leading-relaxed text-white/30">{f.buildNote}</p></div>)}</div><div className="mt-6"><Tag label="🔴 Pure fantasy" /></div></div>
+        </Reveal>
+
+        <Reveal className="mt-10 flex flex-col justify-between gap-5 border-t border-black/15 pt-8 sm:flex-row sm:items-center"><div><div className="font-mono text-[9px] uppercase tracking-[0.14em] text-black/40">Operating principle</div><p className="mt-2 max-w-2xl text-sm leading-relaxed text-black/65">Automate remembering, searching, and preparing evidence. Keep prioritization, customer truth, and irreversible actions human.</p></div><button onClick={() => { navigate("cofounder"); document.getElementById("console")?.scrollIntoView({ behavior: "smooth" }); }} className="no-print group flex shrink-0 items-center gap-3 rounded-full bg-[#11130f] px-5 py-3 font-mono text-[9px] uppercase tracking-[0.1em] text-[#eff1e8]"><Rocket size={13} className="text-acid" /> Enter the prototype <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" /></button></Reveal>
+      </div>
+    </section>
+  );
+}
